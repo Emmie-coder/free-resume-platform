@@ -4,106 +4,123 @@ import { FileText, Star, Wand2, Layout, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function ResumePlatform() {
+  const plannedFeatures = [
+    {
+      icon: FileText,
+      title: "Guided Resume Builder",
+      desc: "A planned step-by-step editor for organizing experience, education, skills, and projects."
+    },
+    {
+      icon: Wand2,
+      title: "AI-Assisted Improvements",
+      desc: "Planned, optional suggestions for clearer writing and better alignment with a job description."
+    },
+    {
+      icon: Star,
+      title: "Transparent Resume Feedback",
+      desc: "A planned review of clarity, structure, and relevant evidence—not a prediction of hiring outcomes."
+    }
+  ];
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 p-6">
-      <div className="max-w-6xl mx-auto">
-        {/* Hero Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
+    <main className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 px-6 py-12">
+      <div className="mx-auto max-w-6xl">
+        <motion.header
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          transition={{ duration: 0.5 }}
+          className="mb-16 text-center"
         >
-          <h1 className="text-5xl font-bold text-slate-900 mb-6">
-            The World's Most Powerful <span className="text-indigo-600">Free Resume Platform</span>
-          </h1>
-          <p className="text-lg text-slate-600 max-w-3xl mx-auto mb-8">
-            Build, optimize, rate, design, and professionally rewrite your resume using
-            ATS-aligned intelligence — completely free.
+          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-indigo-600">
+            Open-source project · Early development
           </p>
-          <div className="flex justify-center gap-4">
-            <Button size="lg">Build My Resume</Button>
-            <Button variant="outline" size="lg">Upload & Optimize</Button>
+          <h1 className="mb-6 text-4xl font-bold text-slate-900 md:text-5xl">
+            A more accessible way to prepare your <span className="text-indigo-600">next resume</span>
+          </h1>
+          <p className="mx-auto mb-8 max-w-3xl text-lg text-slate-600">
+            Free Resume Platform is being built to make practical resume guidance and career-document tools more accessible. Our goal is to keep useful core features free and develop the project transparently with the community.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button size="lg" disabled>Resume builder — coming soon</Button>
+            <Button size="lg" variant="outline" disabled>Document analysis — planned</Button>
           </div>
-        </motion.div>
+          <p className="mt-3 text-sm text-slate-500">
+            This prototype introduces the project. The interactive resume workflows are not available yet.
+          </p>
+        </motion.header>
 
-        {/* Core Features */}
-        <div className="grid md:grid-cols-3 gap-6 mb-16">
-          {[
-            {
-              icon: FileText,
-              title: "Smart Resume Builder",
-              desc: "Guided resume creation with role-specific prompts and best-practice structure."
-            },
-            {
-              icon: Wand2,
-              title: "AI Resume Optimization",
-              desc: "Keyword alignment, impact rewriting, and ATS optimization in real time."
-            },
-            {
-              icon: Star,
-              title: "Resume Rating Engine",
-              desc: "Get an instant score across ATS, impact, clarity, and seniority alignment."
-            }
-          ].map((f, i) => (
-            <Card key={i} className="rounded-2xl shadow-sm">
-              <CardContent className="p-6">
-                <f.icon className="w-10 h-10 text-indigo-600 mb-4" />
-                <h3 className="text-xl font-semibold mb-2">{f.title}</h3>
-                <p className="text-slate-600">{f.desc}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+        <section aria-labelledby="planned-features" className="mb-16">
+          <h2 id="planned-features" className="mb-6 text-center text-2xl font-bold text-slate-900">
+            What we plan to build
+          </h2>
+          <div className="grid gap-6 md:grid-cols-3">
+            {plannedFeatures.map((feature) => (
+              <Card key={feature.title} className="rounded-2xl shadow-sm">
+                <CardContent className="p-6">
+                  <feature.icon className="mb-4 h-10 w-10 text-indigo-600" aria-hidden="true" />
+                  <h3 className="mb-2 text-xl font-semibold">{feature.title}</h3>
+                  <p className="text-slate-600">{feature.desc}</p>
+                  <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
+                    Planned feature
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
 
-        {/* Secondary Features */}
-        <div className="grid md:grid-cols-2 gap-6 mb-20">
+        <section className="mb-16 grid gap-6 md:grid-cols-2">
           <Card className="rounded-2xl">
             <CardContent className="p-8">
-              <Layout className="w-10 h-10 text-indigo-600 mb-4" />
-              <h3 className="text-2xl font-semibold mb-3">Elite Resume Design</h3>
-              <p className="text-slate-600 mb-4">
-                Clean, professional, recruiter-approved templates tailored for US, UK, EU,
-                and global markets.
+              <Layout className="mb-4 h-10 w-10 text-indigo-600" aria-hidden="true" />
+              <h2 className="mb-3 text-2xl font-semibold">Clear, practical documents</h2>
+              <p className="mb-4 text-slate-600">
+                We plan to provide readable resume layouts that prioritize clear structure, accessible design, and compatibility with common recruitment workflows.
               </p>
-              <ul className="list-disc list-inside text-slate-600 space-y-1">
-                <li>ATS-safe layouts</li>
-                <li>One-page & executive formats</li>
-                <li>PDF & DOCX export</li>
+              <ul className="list-inside list-disc space-y-1 text-slate-600">
+                <li>Simple, professional templates</li>
+                <li>Readable section hierarchy</li>
+                <li>Document export planned</li>
               </ul>
             </CardContent>
           </Card>
 
           <Card className="rounded-2xl">
             <CardContent className="p-8">
-              <ShieldCheck className="w-10 h-10 text-indigo-600 mb-4" />
-              <h3 className="text-2xl font-semibold mb-3">Privacy & Trust</h3>
-              <p className="text-slate-600 mb-4">
-                No paywalls. No hidden upsells. Your data stays private and encrypted.
+              <ShieldCheck className="mb-4 h-10 w-10 text-indigo-600" aria-hidden="true" />
+              <h2 className="mb-3 text-2xl font-semibold">Privacy and user control</h2>
+              <p className="mb-4 text-slate-600">
+                Resume documents can contain sensitive personal information. Privacy and security requirements will be designed before the platform accepts or stores real documents.
               </p>
-              <ul className="list-disc list-inside text-slate-600 space-y-1">
-                <li>No account required to start</li>
-                <li>GDPR-friendly by design</li>
-                <li>Delete data anytime</li>
+              <ul className="list-inside list-disc space-y-1 text-slate-600">
+                <li>Data minimization as a design goal</li>
+                <li>Clear consent and retention practices</li>
+                <li>Deletion controls required before cloud storage</li>
               </ul>
             </CardContent>
           </Card>
-        </div>
+        </section>
 
-        {/* Call to Action */}
-        <motion.div
+        <motion.footer
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
+          transition={{ delay: 0.2 }}
           className="text-center"
         >
-          <h2 className="text-4xl font-bold mb-4">Your Resume Is Your First Interview</h2>
-          <p className="text-slate-600 mb-6">
-            Make it impossible to ignore — without paying a cent.
+          <h2 className="mb-4 text-3xl font-bold text-slate-900">Built in the open, for broader access</h2>
+          <p className="mx-auto mb-6 max-w-2xl text-slate-600">
+            We are at the beginning of the journey. Follow the repository to review progress, report issues, and contribute ideas.
           </p>
-          <Button size="lg">Get Started Free</Button>
-        </motion.div>
+          <a
+            href="https://github.com/Emmie-coder/free-resume-platform"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center rounded-md bg-indigo-600 px-6 py-3 font-medium text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+          >
+            View the open-source project
+          </a>
+        </motion.footer>
       </div>
-    </div>
+    </main>
   );
 }
