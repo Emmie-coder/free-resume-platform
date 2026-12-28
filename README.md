@@ -1,48 +1,61 @@
 # Free Resume Platform
 
-An early-stage open-source project exploring accessible resume creation and career-document support.
+A free, early-stage resume builder designed to make practical career-document tools more accessible.
 
 **Repository:** https://github.com/Emmie-coder/free-resume-platform
 
-> **Status: Prototype / early development.** The current source is a React landing-page component. Resume editing, document upload, AI optimization, scoring, authentication, and export workflows are planned capabilities, not verified shipped features.
+## Current release: first functional builder
 
-## Why this project exists
+The application now includes:
+- A responsive resume editor for contact details, professional summary, work experience, education, skills, and projects.
+- Live resume preview while editing.
+- Add/remove controls for work, education, and project entries.
+- Automatic draft saving in the current browser using local storage.
+- JSON export of resume data.
+- Print-friendly A4 layout that can be saved as PDF through the browser print dialog.
 
-Professional career support can be expensive or difficult to access. Free Resume Platform aims to make practical resume-building guidance and tools more accessible to students, graduates, career changers, freelancers, and job seekers, including people in underserved communities.
+**Data handling:** this version stores the draft locally in the browser on the current device. It does not upload resume content to a server. Avoid using the app for sensitive information on a shared device.
 
-The project is being developed openly. Its direction will be shaped by working software, user feedback, transparent documentation, and community contributions.
+## Run locally
 
-## Current implementation
+Requirements: Node.js 18 or newer.
 
-The current interface presents the product vision and describes planned capabilities, including guided resume creation, AI-assisted improvement, job-description analysis, templates, and document export. These are product goals, not claims that complete workflows are already implemented. The visible calls to action are currently presentation elements.
+```bash
+npm install
+npm run dev
+```
+
+To create a production build:
+
+```bash
+npm run build
+npm run preview
+```
+
+## Current limitations
+
+- No account system or cloud synchronization.
+- No DOCX export yet; use the browser's print dialog to save a PDF.
+- No AI rewriting or ATS scoring yet.
+- No file upload or parsing.
+- Local browser storage is not a substitute for encrypted server-side storage or a backup.
 
 ## Roadmap
 
-See [ROADMAP.md](ROADMAP.md) for planned milestones and acceptance criteria.
-
-1. Establish a reproducible application foundation and automated checks.
-2. Build an editable resume workflow with live preview.
-3. Add accessible templates and reliable PDF export.
-4. Implement transparent job-description matching.
-5. Introduce optional AI assistance with user review and safeguards against fabricated qualifications.
-6. Establish privacy, security, accessibility, and data-deletion controls before handling sensitive documents.
-
-## Technology
-
-The current `index.jsx` imports React-compatible UI components, Tailwind utility classes, Lucide icons, and Framer Motion. A complete dependency manifest and verified local setup instructions are not yet present in this repository. Installation commands will be documented after the application scaffold is established.
+See [ROADMAP.md](ROADMAP.md) for planned milestones. Next priorities include automated tests, stronger resume templates, DOCX export, transparent job-description analysis, and optional AI assistance with safeguards against fabricated qualifications.
 
 ## Contributing
 
-Contributions and constructive feedback are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. For security-sensitive reports, see [SECURITY.md](SECURITY.md).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing changes. For security-sensitive reports, see [SECURITY.md](SECURITY.md).
 
 ## Project principles
 
-- **Free access:** prioritize useful core functionality without paywalls.
-- **Honest product claims:** distinguish shipped features from planned work.
-- **Privacy by design:** collect the minimum personal data necessary.
-- **User control:** users review and approve AI-generated suggestions.
-- **Accessibility:** design for mobile devices and assistive technologies.
-- **Open development:** document decisions and welcome community contributions.
+- Keep useful core functionality free.
+- Distinguish implemented features from planned work.
+- Never fabricate qualifications, employers, dates, or achievements.
+- Keep users in control of AI-generated suggestions.
+- Design for accessibility and mobile use.
+- Minimize collection of personal information.
 
 ## License
 
